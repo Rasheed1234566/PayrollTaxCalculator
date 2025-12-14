@@ -26,8 +26,8 @@ class PayrollScreen extends StatefulWidget {
 }
 
 class _PayrollScreenState extends State<PayrollScreen> {
-  final salaryController = TextEditingController();
-  final allowanceController = TextEditingController();
+  final TextEditingController salaryController = TextEditingController();
+  final TextEditingController allowanceController = TextEditingController();
 
   final PayrollCalculator payrollCalculator = PayrollCalculator();
 
@@ -40,30 +40,32 @@ class _PayrollScreenState extends State<PayrollScreen> {
       allowance: double.parse(allowanceController.text),
     );
 
-    final gross = payrollCalculator.calculateGross(employee);
+    final double gross = payrollCalculator.calculateGross(employee);
 
     double tax = 0;
-    double net;
+    double net = 0;
 
     if (applyTax) {
       tax = payrollCalculator.calculateTax(employee);
       net = payrollCalculator.calculateNet(employee);
-    } else {
-      net = gross;
-    }
 
-    setState(() {
-      result = applyTax
-          ? '''
+      setState(() {
+        result = '''
 Gross Salary: $gross
 Tax: $tax
 Net Salary: $net
-'''
-          : '''
+''';
+      });
+    } else {
+      net = gross;
+
+      setState(() {
+        result = '''
 Gross Salary: $gross
 Net Salary (No Tax): $net
 ''';
-    });
+      });
+    }
   }
 
   @override
@@ -75,7 +77,7 @@ Net Salary (No Tax): $net
       body: Container(
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage('assets/tax.jpg'),
+            image: AssetImage('assets/Tax.jpg'),
             fit: BoxFit.cover,
           ),
         ),
@@ -86,12 +88,16 @@ Net Salary (No Tax): $net
             children: [
               TextField(
                 controller: salaryController,
-                decoration: const InputDecoration(labelText: 'Salary'),
+                decoration: const InputDecoration(
+                  labelText: 'Salary',
+                ),
                 keyboardType: TextInputType.number,
               ),
               TextField(
                 controller: allowanceController,
-                decoration: const InputDecoration(labelText: 'Allowance'),
+                decoration: const InputDecoration(
+                  labelText: 'Allowance',
+                ),
                 keyboardType: TextInputType.number,
               ),
               const SizedBox(height: 10),
